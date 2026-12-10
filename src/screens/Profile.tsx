@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { MedicalEditor } from '../components/Medical'
 import { Header, Section } from '../components/ui'
+import { go } from '../useRoute'
 import { TRAVELLERS } from '../config'
 import { deriveKey, loadKey, saveKey } from '../crypto'
 import { useOwner } from '../owner'
@@ -155,9 +157,13 @@ export default function Profile() {
         </Section>
 
         <Section title="Documents">
-          <div className="card">
-            <p className="muted">Passport, eVisa, insurance and more. Coming in the next piece.</p>
-          </div>
+          <button className="btn wide" onClick={() => go('documents')}>
+            🔒 Open documents wallet
+          </button>
+        </Section>
+
+        <Section title="Medical details">
+          <MedicalEditor />
         </Section>
       </main>
     </>

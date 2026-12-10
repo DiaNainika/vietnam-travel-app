@@ -1,3 +1,4 @@
+import { MedicalSummary } from '../components/Medical'
 import { Header, PhraseCard, Section, VerifyTick } from '../components/ui'
 import { CONTACTS, EMERGENCY_NOTES, HELP_CARDS } from '../data/emergency'
 
@@ -32,9 +33,7 @@ export default function Emergency() {
         </Section>
 
         <Section title="Our medical details">
-          <div className="card">
-            <p className="muted">Blood group, allergies and medicines for each of us will live in Profile (coming soon).</p>
-          </div>
+          <MedicalSummary />
         </Section>
       </main>
     </>

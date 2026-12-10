@@ -9,7 +9,8 @@
 
 import { createClient, type Session } from '@supabase/supabase-js'
 import { SUPABASE_KEY, SUPABASE_URL } from './config'
-import { decryptJSON, encryptJSON, loadKey } from './crypto'
+import { decryptBytes, decryptJSON, encryptBytes, encryptJSON, loadKey } from './crypto'
+import { renderPages } from './docFiles'
 import { db, SYNCED, type SyncKind } from './db'
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -101,11 +102,41 @@ export async function syncNow(): Promise<void> {
       }
     }
     await setMeta('lastPull', maxSeen)
+    await syncFiles(key)
     setStatus({ state: 'idle', lastSync: Date.now() })
   } catch (e) {
     setStatus({ state: 'error', message: e instanceof Error ? e.message : String(e), lastSync: status.lastSync })
   } finally {
     running = false
+  }
+}
+
+// Document files: upload ours that haven't been uploaded; download ones we're missing.
+// Stored in the private "docs" bucket as encrypted text, so Supabase only ever sees scrambled bytes.
+async function syncFiles(key: CryptoKey) {
+  const bucket = supabase.storage.from('docs')
+  const docs = await db.docs.toArray()
+  for (const doc of docs) {
+    const path = `${doc.id}.enc`
+    const file = await db.docFiles.get(doc.id)
+    if (doc.deleted) {
+      if (file) await db.docFiles.delete(doc.id)
+      await bucket.remove([path]).catch(() => {})
+      continue
+    }
+    if (file && !file.uploaded) {
+      const payload = await encryptBytes(key, new Uint8Array(await file.original.arrayBuffer()))
+      const { error } = await bucket.upload(path, new Blob([payload], { type: 'text/plain' }), { upsert: true })
+      if (error) throw new Error(`Document upload failed: ${error.message}`)
+      await db.docFiles.update(doc.id, { uploaded: true })
+    } else if (!file) {
+      const { data, error } = await bucket.download(path)
+      if (error || !data) continue // not uploaded yet by the other phone
+      const bytes = await decryptBytes(key, await data.text())
+      const mime = doc.fileType === 'pdf' ? 'application/pdf' : 'image/jpeg'
+      const original = new Blob([bytes as BlobPart], { type: mime })
+      await db.docFiles.put({ id: doc.id, original, pages: await renderPages(original, doc.fileType), uploaded: true })
+    }
   }
 }
 

@@ -30,7 +30,8 @@ export default defineConfig({
       },
       workbox: {
         // Pre-cache everything the app needs so it opens with no signal.
-        globPatterns: ['**/*.{js,css,html,png,svg,json,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,json,woff2}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: `${BASE}index.html`,
       },
     }),

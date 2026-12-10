@@ -8,6 +8,7 @@ import Profile from './screens/Profile'
 import Sights from './screens/Sights'
 import Stays from './screens/Stays'
 import Money from './screens/Money'
+import Documents from './screens/Documents'
 import { go, useRoute } from './useRoute'
 
 function Home() {
@@ -56,6 +57,7 @@ const SCREENS: Record<string, () => React.JSX.Element> = {
   sights: Sights,
   stays: Stays,
   money: Money,
+  documents: Documents,
 }
 
 export default function App() {
