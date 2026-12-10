@@ -3,6 +3,8 @@ import { Header } from './components/ui'
 import Emergency from './screens/Emergency'
 import Food from './screens/Food'
 import Pharmacy from './screens/Pharmacy'
+import Pins from './screens/Pins'
+import Profile from './screens/Profile'
 import { go, useRoute } from './useRoute'
 
 function Home() {
@@ -46,6 +48,8 @@ const SCREENS: Record<string, () => React.JSX.Element> = {
   emergency: Emergency,
   food: Food,
   pharmacy: Pharmacy,
+  pins: Pins,
+  profile: Profile,
 }
 
 export default function App() {
@@ -53,7 +57,6 @@ export default function App() {
   if (route === 'home') return <Home />
   const Screen = SCREENS[route]
   if (Screen) return <Screen />
-  if (route === 'profile') return <Placeholder title="Profile & Documents" />
   const chapter = CHAPTERS.find((c) => c.id === route)
   return <Placeholder title={chapter?.title ?? 'Not found'} />
 }

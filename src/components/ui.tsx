@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
 import { db } from '../db'
+import { getOwner } from '../owner'
 import { go } from '../useRoute'
 import { useOnline } from '../useOnline'
 
@@ -37,7 +38,7 @@ export function VerifyTick({ id }: { id: string }) {
     if (v?.verified) {
       await db.verifications.put({ id, verified: false, updatedAt: Date.now() })
     } else {
-      const by = window.prompt('Who confirmed this? (optional)') ?? undefined
+      const by = window.prompt('Who confirmed this?', getOwner() ?? '') ?? undefined
       await db.verifications.put({ id, verified: true, by: by || undefined, updatedAt: Date.now() })
     }
   }

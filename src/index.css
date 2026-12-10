@@ -187,3 +187,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .translate-link { margin-top: 14px; font-size: 0.8rem; color: #01615f; font-weight: 600; text-decoration: underline; }
 .show-vi.long { font-size: 1.75rem; margin-bottom: 14px; }
 .show-icons .food-icon { width: 54px; height: 54px; font-size: 1.8rem; }
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form input { padding: 12px; border-radius: 10px; border: 1px solid var(--teal-500); background: var(--teal-900); color: var(--ink); font-size: 16px; }
+.btn:disabled { opacity: 0.5; }
+.btn.wide { width: 100%; font-size: 1.05rem; }
+a.btn { text-decoration: none; text-align: center; color: var(--ink); }
+a.btn.ghost { color: var(--gold); }
+.chip.big { padding: 14px; font-size: 1.1rem; }
+.type-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.type-row .chip { flex: 0 0 auto; }
+.pinmap { position: relative; height: 420px; border-radius: 16px; overflow: hidden; background: #003332; border: 1px solid var(--teal-500); }
+.pinmap-hint { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 0.72rem; opacity: 0.6; margin: 0; pointer-events: none; }
+.pin-head { display: flex; gap: 12px; }
+.pin-icon { font-size: 1.8rem; }
+.pin-main { flex: 1; }
+.pin-label { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
+.pin-note { font-size: 0.9rem; margin-top: 4px; }
+.pin .row .btn { flex: 1; }

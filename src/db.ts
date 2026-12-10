@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 
 // The on-phone database (IndexedDB, via Dexie).
-// Every record carries updatedAt so that, when sync arrives, the newest edit wins.
+// Every synced record carries updatedAt so that, when both phones edit the same thing, the newest edit wins.
 
 export type Verification = {
   id: string // the item being verified, e.g. "num-police"
@@ -17,9 +17,28 @@ export type DishTick = {
   updatedAt: number
 }
 
+export type PinType = 'parked' | 'stay' | 'food' | 'cafe' | 'fuel' | 'sight' | 'note'
+
+export type Pin = {
+  id: string
+  label: string
+  type: PinType
+  lat: number
+  lng: number
+  note?: string
+  by?: string
+  createdAt: number
+  updatedAt: number
+  deleted?: boolean // deletions are kept as "tombstones" so they sync to the other phone
+}
+
+export type Meta = { id: string; value: unknown }
+
 class TravelDB extends Dexie {
   verifications!: Table<Verification, string>
   dishes!: Table<DishTick, string>
+  pins!: Table<Pin, string>
+  meta!: Table<Meta, string>
 
   constructor() {
     super('vietnam-travel')
@@ -27,12 +46,28 @@ class TravelDB extends Dexie {
       verifications: 'id, updatedAt',
       dishes: 'id, updatedAt',
     })
+    this.version(3).stores({
+      verifications: 'id, updatedAt',
+      dishes: 'id, updatedAt',
+      pins: 'id, updatedAt, createdAt',
+      meta: 'id',
+    })
   }
 }
 
 export const db = new TravelDB()
 
+// The tables that sync between phones, by the "kind" name used on the relay.
+export const SYNCED = {
+  verification: db.verifications,
+  dish: db.dishes,
+  pin: db.pins,
+} as const
+export type SyncKind = keyof typeof SYNCED
+
 // Ask Safari to keep our data even when the phone is low on space.
 if (navigator.storage?.persist) {
   navigator.storage.persist().catch(() => {})
 }
+
+export const newId = () => crypto.randomUUID()
