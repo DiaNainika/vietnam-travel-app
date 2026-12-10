@@ -16,6 +16,7 @@ function Home() {
             <button key={c.id} className={`tile ${c.urgent ? 'urgent' : ''}`} onClick={() => go(c.id)}>
               <span className="tile-icon">{c.icon}</span>
               <span className="tile-title">{c.short}</span>
+              <span className="tile-sub">{c.subtitle}</span>
               {c.wip && <span className="badge">WIP</span>}
             </button>
           ))}

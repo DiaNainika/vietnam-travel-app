@@ -60,17 +60,18 @@ export function ShowCard({ vi, en, onClose }: { vi: string[]; en: string[]; onCl
   return (
     <div className="show" onClick={onClose} role="dialog">
       <div className="show-inner">
-        {vi.map((line, i) => (
-          <p key={i} className="show-vi">
-            {line}
-          </p>
-        ))}
+        <div className="show-vi-block">
+          {vi.map((line, i) => (
+            <p key={i} className="show-vi">
+              {line}
+            </p>
+          ))}
+        </div>
         <div className="show-en">
           {en.map((line, i) => (
             <p key={i}>{line}</p>
           ))}
         </div>
-        <p className="show-hint">Tap anywhere to close</p>
       </div>
     </div>
   )

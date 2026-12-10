@@ -64,8 +64,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 .tile {
   position: relative;
@@ -74,8 +74,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  aspect-ratio: 1 / 1.1;
-  padding: 6px 2px;
+  min-height: 110px;
+  padding: 12px;
   text-align: center;
   border: 1px solid rgba(24, 143, 139, 0.6);
   border-radius: 16px;
@@ -83,8 +83,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tile:active { transform: scale(0.98); }
 .tile.urgent { border: 2px solid var(--gold); }
-.tile-icon { font-size: 1.8rem; }
-.tile-title { font-weight: 700; color: var(--gold); font-size: 0.72rem; }
+.tile-icon { font-size: 2rem; }
+.tile-title { font-weight: 700; color: var(--gold); font-size: 1rem; }
+.tile-sub { font-size: 0.78rem; opacity: 0.85; }
 .tile-sub { font-size: 0.85rem; opacity: 0.85; }
 .badge {
   position: absolute;
@@ -142,11 +143,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .show-btn { color: var(--gold); font-weight: 600; font-size: 0.85rem; }
 
 .show { position: fixed; inset: 0; z-index: 100; background: #fbf7ea; color: #102a29; overflow-y: auto; }
-.show-inner { padding: calc(env(safe-area-inset-top) + 32px) 24px 40px; }
-.show-vi { font-size: 2rem; line-height: 1.25; font-weight: 800; margin: 0 0 18px; }
-.show-en { border-top: 2px solid #d4aa3a; margin-top: 24px; padding-top: 12px; font-size: 1rem; opacity: 0.7; }
-.show-en p { margin: 4px 0; }
-.show-hint { margin-top: 24px; font-size: 0.8rem; opacity: 0.5; text-align: center; }
+.show-inner { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 20px); }
+.show-vi-block { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.show-vi { font-size: 2.6rem; line-height: 1.2; font-weight: 900; margin: 0 0 20px; }
+.show-en { font-size: 0.75rem; opacity: 0.55; margin-top: 16px; }
+.show-en p { margin: 2px 0; }
 
 .score { display: flex; gap: 12px; }
 .score > div { flex: 1; background: var(--teal-700); border: 1px solid var(--gold); border-radius: 14px; padding: 10px; text-align: center; }
