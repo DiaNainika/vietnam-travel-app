@@ -32,6 +32,23 @@ export type Pin = {
   deleted?: boolean // deletions are kept as "tombstones" so they sync to the other phone
 }
 
+export type Stay = {
+  id: string
+  name: string
+  address: string // as written locally, in Vietnamese if possible
+  phone?: string
+  checkIn?: string // YYYY-MM-DD
+  checkOut?: string
+  lat?: number
+  lng?: number
+  note?: string
+  updatedAt: number
+  deleted?: boolean
+}
+
+// A generic on/off tick that syncs (e.g. "we've done this activity").
+export type Tick = { id: string; on: boolean; updatedAt: number }
+
 export type Meta = { id: string; value: unknown }
 
 class TravelDB extends Dexie {
@@ -39,6 +56,8 @@ class TravelDB extends Dexie {
   dishes!: Table<DishTick, string>
   pins!: Table<Pin, string>
   meta!: Table<Meta, string>
+  stays!: Table<Stay, string>
+  ticks!: Table<Tick, string>
 
   constructor() {
     super('vietnam-travel')
@@ -52,6 +71,14 @@ class TravelDB extends Dexie {
       pins: 'id, updatedAt, createdAt',
       meta: 'id',
     })
+    this.version(4).stores({
+      verifications: 'id, updatedAt',
+      dishes: 'id, updatedAt',
+      pins: 'id, updatedAt, createdAt',
+      meta: 'id',
+      stays: 'id, updatedAt, checkIn',
+      ticks: 'id, updatedAt',
+    })
   }
 }
 
@@ -62,6 +89,8 @@ export const SYNCED = {
   verification: db.verifications,
   dish: db.dishes,
   pin: db.pins,
+  stay: db.stays,
+  tick: db.ticks,
 } as const
 export type SyncKind = keyof typeof SYNCED
 

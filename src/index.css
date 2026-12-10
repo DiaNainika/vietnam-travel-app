@@ -205,3 +205,33 @@ a.btn.ghost { color: var(--gold); }
 .pin-label { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
 .pin-note { font-size: 0.9rem; margin-top: 4px; }
 .pin .row .btn { flex: 1; }
+
+button.translate-link { border: 0; background: none; padding: 8px; }
+.selected-pin { margin-top: 10px; border-color: var(--gold); }
+.pin .row .btn { flex: 1 1 30%; padding: 12px 8px; }
+
+.form textarea { padding: 12px; border-radius: 10px; border: 1px solid var(--teal-500); background: var(--teal-900); color: var(--ink); font: inherit; font-size: 16px; }
+.link { border: 0; background: none; color: var(--gold-light); text-decoration: underline; font-size: 0.85rem; padding: 4px 0; text-align: left; }
+.small-actions { gap: 16px; margin-top: 6px; }
+.stay.current { border: 2px solid var(--gold); }
+.badge.static { position: static; display: inline-block; margin: 0 0 6px; }
+.stay-address { margin: 8px 0; font-size: 0.95rem; }
+.stay .row .btn { flex: 1 1 30%; padding: 12px 8px; }
+
+.place-card { display: block; width: 100%; text-align: left; margin-bottom: 10px; }
+.place-name { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+.place-counts { font-size: 0.8rem; margin-top: 6px; color: var(--gold-light); }
+.place-title { color: var(--gold); font-size: 1.6rem; margin: 16px 0 0; }
+.activity-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.activity-name { font-weight: 700; color: var(--gold); }
+.activity-note { font-size: 0.9rem; margin-top: 4px; }
+.activity-cost { font-size: 0.8rem; margin-top: 6px; color: var(--gold-light); }
+.chip.done { flex: 0 0 auto; padding: 4px 10px; }
+
+.big-input { font-size: 1.6rem !important; font-weight: 700; color: var(--gold) !important; }
+.notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.notes-grid .card + .card { margin-top: 0; }
+.note-chip { text-align: center; padding: 10px 4px; }
+.note-vnd { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+.price-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(24,143,139,0.4); font-size: 0.9rem; }
+.price { color: var(--gold-light); white-space: nowrap; margin-left: 8px; }

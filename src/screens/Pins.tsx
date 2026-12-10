@@ -5,6 +5,7 @@ import { Header, Section } from '../components/ui'
 import { PIN_TYPES } from '../data/pinTypes'
 import { db, newId, type Pin, type PinType } from '../db'
 import { getOwner } from '../owner'
+import { openDirections, openMapAt } from '../openApp'
 
 type Pos = { lat: number; lng: number }
 
@@ -24,8 +25,6 @@ function bearing(a: Pos, b: Pos) {
   return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((θ * 180) / Math.PI + 360) / 45) % 8]
 }
 const fmtKm = (km: number) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(km < 10 ? 1 : 0)} km`)
-
-export const navigateUrl = (p: Pos) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`
 
 const getPosition = () =>
   new Promise<Pos>((resolve, reject) =>
@@ -123,9 +122,12 @@ function PinRow({ pin, me }: { pin: Pin; me: Pos | null }) {
         </div>
       </div>
       <div className="row">
-        <a className="btn" href={navigateUrl(pin)} target="_blank" rel="noreferrer">
+        <button className="btn" onClick={() => openDirections(pin)}>
           Navigate
-        </a>
+        </button>
+        <button className="btn ghost" onClick={() => openMapAt(pin, 16)}>
+          Show in Maps
+        </button>
         <button className="btn ghost" onClick={remove}>
           Delete
         </button>
@@ -150,7 +152,7 @@ export default function Pins() {
     }
   }
 
-  const select = (p: Pin) => document.getElementById(`pin-${p.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const [selected, setSelected] = useState<Pin | null>(null)
 
   return (
     <>
@@ -165,7 +167,26 @@ export default function Pins() {
         )}
 
         <Section title="Map">
-          <PinMap pins={pins} onSelect={select} />
+          <PinMap pins={pins} onSelect={setSelected} />
+          {selected ? (
+            <div className="card selected-pin">
+              <div className="pin-label">
+                {PIN_TYPES[selected.type].icon} {selected.label}
+              </div>
+              <div className="row">
+                <button className="btn" onClick={() => openDirections(selected)}>
+                  Navigate in Google Maps
+                </button>
+                <button className="btn ghost" onClick={() => setSelected(null)}>
+                  ✕
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button className="btn ghost wide" style={{ marginTop: 10 }} onClick={() => openMapAt({ lat: 16.0, lng: 106.5 }, 5)}>
+              Open Google Maps
+            </button>
+          )}
         </Section>
 
         <Section title={`Our pins (${pins.length})`}>

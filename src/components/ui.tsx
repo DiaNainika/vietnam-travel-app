@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
 import { db } from '../db'
 import { getOwner } from '../owner'
+import { openTranslate } from '../openApp'
 import { go } from '../useRoute'
 import { useOnline } from '../useOnline'
 
@@ -58,11 +59,6 @@ export function VerifyTick({ id }: { id: string }) {
 
 export type CardIcon = { emoji: string; ok: boolean; label: string }
 
-// Opens Google Translate with the card's English text, for a back-and-forth conversation.
-// Needs signal, or the Google Translate app with Vietnamese downloaded for offline use.
-export const translateUrl = (en: string[]) =>
-  `https://translate.google.com/?sl=en&tl=vi&op=translate&text=${encodeURIComponent(en.join(' '))}`
-
 // Full-screen, high-contrast card to show a stranger.
 export function ShowCard({
   vi,
@@ -99,15 +95,15 @@ export function ShowCard({
             <p key={i}>{line}</p>
           ))}
         </div>
-        <a
+        <button
           className="translate-link"
-          href={translateUrl(en)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation()
+            openTranslate(en.join(' '))
+          }}
         >
-          Need to talk? Open in Google Translate
-        </a>
+          Need to talk? Open Google Translate
+        </button>
       </div>
     </div>
   )
