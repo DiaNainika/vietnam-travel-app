@@ -64,32 +64,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 .tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  min-height: 128px;
-  padding: 14px;
-  text-align: left;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  aspect-ratio: 1 / 1.1;
+  padding: 6px 2px;
+  text-align: center;
   border: 1px solid rgba(24, 143, 139, 0.6);
   border-radius: 16px;
   background: var(--teal-700);
 }
 .tile:active { transform: scale(0.98); }
-.tile.urgent {
-  grid-column: 1 / -1;
-  min-height: 96px;
-  border: 2px solid var(--gold);
-}
+.tile.urgent { border: 2px solid var(--gold); }
 .tile-icon { font-size: 1.8rem; }
-.tile-title { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
+.tile-title { font-weight: 700; color: var(--gold); font-size: 0.72rem; }
 .tile-sub { font-size: 0.85rem; opacity: 0.85; }
 .badge {
-  margin-left: 6px;
+  position: absolute;
+  top: 4px;
+  right: 4px;
   padding: 1px 6px;
   border-radius: 6px;
   font-size: 0.65rem;
@@ -115,3 +115,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--teal-700);
   border: 1px solid rgba(24, 143, 139, 0.6);
 }
+
+.section { margin-top: 24px; }
+.section h2 { font-size: 1rem; color: var(--gold); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.card + .card { margin-top: 10px; }
+.muted { opacity: 0.75; font-size: 0.85rem; margin: 4px 0; }
+.note { font-size: 0.85rem; color: var(--gold-light); margin: 10px 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.btn { padding: 12px 16px; border-radius: 12px; border: 0; background: var(--teal-500); font-weight: 700; }
+.btn.ghost { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+.coords { font-size: 1.4rem; font-weight: 700; color: var(--gold); margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+
+.contact { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.contact-main { display: flex; flex-direction: column; text-decoration: none; color: inherit; flex: 1; }
+.contact-label { font-size: 0.9rem; }
+.contact-num { font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+
+.verify { border: 0; border-radius: 999px; padding: 6px 10px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.verify.no { background: rgba(212,170,58,0.15); color: var(--gold-light); }
+.verify.yes { background: var(--teal-500); color: var(--ink); }
+
+.phrase-title { font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.phrase-en { font-size: 0.9rem; opacity: 0.85; }
+.phrase-vi { font-size: 1.15rem; font-weight: 600; margin-top: 6px; }
+.phrase-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.show-btn { color: var(--gold); font-weight: 600; font-size: 0.85rem; }
+
+.show { position: fixed; inset: 0; z-index: 100; background: #fbf7ea; color: #102a29; overflow-y: auto; }
+.show-inner { padding: calc(env(safe-area-inset-top) + 32px) 24px 40px; }
+.show-vi { font-size: 2rem; line-height: 1.25; font-weight: 800; margin: 0 0 18px; }
+.show-en { border-top: 2px solid #d4aa3a; margin-top: 24px; padding-top: 12px; font-size: 1rem; opacity: 0.7; }
+.show-en p { margin: 4px 0; }
+.show-hint { margin-top: 24px; font-size: 0.8rem; opacity: 0.5; text-align: center; }
+
+.score { display: flex; gap: 12px; }
+.score > div { flex: 1; background: var(--teal-700); border: 1px solid var(--gold); border-radius: 14px; padding: 10px; text-align: center; }
+.score-num { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
+.dish-head { display: flex; justify-content: space-between; gap: 8px; }
+.dish-vi { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+.dish-safety { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.78rem; white-space: nowrap; }
+.dish-tip { font-size: 0.9rem; margin: 8px 0 0; color: var(--gold-light); }
+.chip { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--teal-500); background: transparent; font-size: 0.8rem; }
+.chip.on { background: var(--teal-500); border-color: var(--teal-500); font-weight: 700; }
+.rules { padding-left: 18px; margin: 0; }
+.rules li { margin-bottom: 8px; font-size: 0.92rem; }
+.rules.warn li::marker { color: var(--gold); }

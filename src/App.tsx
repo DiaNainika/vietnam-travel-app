@@ -1,23 +1,9 @@
 import { CHAPTERS } from './chapters'
+import { Header } from './components/ui'
+import Emergency from './screens/Emergency'
+import Food from './screens/Food'
+import Pharmacy from './screens/Pharmacy'
 import { go, useRoute } from './useRoute'
-import { useOnline } from './useOnline'
-
-function Header({ title, back }: { title: string; back?: boolean }) {
-  const online = useOnline()
-  return (
-    <header className="header">
-      {back ? (
-        <button className="icon-btn" onClick={() => go('home')} aria-label="Back">
-          ‹
-        </button>
-      ) : (
-        <span className="icon-btn" aria-hidden />
-      )}
-      <h1>{title}</h1>
-      <span className={`status ${online ? 'on' : 'off'}`}>{online ? 'Online' : 'Offline'}</span>
-    </header>
-  )
-}
 
 function Home() {
   return (
@@ -27,17 +13,10 @@ function Home() {
         <p className="lede">Everything here works without signal.</p>
         <div className="grid">
           {CHAPTERS.map((c) => (
-            <button
-              key={c.id}
-              className={`tile ${c.urgent ? 'urgent' : ''}`}
-              onClick={() => go(c.id)}
-            >
+            <button key={c.id} className={`tile ${c.urgent ? 'urgent' : ''}`} onClick={() => go(c.id)}>
               <span className="tile-icon">{c.icon}</span>
-              <span className="tile-title">
-                {c.title}
-                {c.wip && <span className="badge">WIP</span>}
-              </span>
-              <span className="tile-sub">{c.subtitle}</span>
+              <span className="tile-title">{c.short}</span>
+              {c.wip && <span className="badge">WIP</span>}
             </button>
           ))}
         </div>
@@ -62,9 +41,17 @@ function Placeholder({ title }: { title: string }) {
   )
 }
 
+const SCREENS: Record<string, () => React.JSX.Element> = {
+  emergency: Emergency,
+  food: Food,
+  pharmacy: Pharmacy,
+}
+
 export default function App() {
   const route = useRoute()
   if (route === 'home') return <Home />
+  const Screen = SCREENS[route]
+  if (Screen) return <Screen />
   if (route === 'profile') return <Placeholder title="Profile & Documents" />
   const chapter = CHAPTERS.find((c) => c.id === route)
   return <Placeholder title={chapter?.title ?? 'Not found'} />
