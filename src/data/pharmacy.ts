@@ -19,7 +19,7 @@ export const PHARMACY_CARDS: PharmacyCard[] = [
   { id: 'ph-bites', symptom: 'Insect bites', askFor: 'Anti-itch cream', vi: 'Tôi bị côn trùng cắn. Làm ơn bán cho tôi kem bôi chống ngứa.' },
   { id: 'ph-allergy', symptom: 'Mild allergy / itching', askFor: 'Antihistamine', vi: 'Tôi bị dị ứng, ngứa. Làm ơn bán cho tôi thuốc chống dị ứng.' },
   { id: 'ph-motion', symptom: 'Motion sickness', askFor: 'Motion-sickness tablets', vi: 'Tôi bị say xe. Làm ơn bán cho tôi thuốc chống say xe.' },
-  { id: 'ph-lactose', symptom: 'Lactose intolerance (Partner)', askFor: 'Show when ordering drinks or desserts', vi: 'Tôi không dung nạp lactose. Không sữa, không sữa đặc, không kem, không sữa chua.' },
+  { id: 'ph-lactose', symptom: 'Lactose intolerance (Adi)', askFor: 'Show when ordering drinks or desserts', vi: 'Tôi không dung nạp lactose. Không sữa, không sữa đặc, không kem, không sữa chua.' },
 ]
 
 export const PHARMACY_WHERE = { en: 'Where is the nearest pharmacy?', vi: 'Nhà thuốc gần nhất ở đâu?' }

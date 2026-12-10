@@ -55,14 +55,40 @@ export function VerifyTick({ id }: { id: string }) {
   )
 }
 
+export type CardIcon = { emoji: string; ok: boolean; label: string }
+
+// Opens Google Translate with the card's English text, for a back-and-forth conversation.
+// Needs signal, or the Google Translate app with Vietnamese downloaded for offline use.
+export const translateUrl = (en: string[]) =>
+  `https://translate.google.com/?sl=en&tl=vi&op=translate&text=${encodeURIComponent(en.join(' '))}`
+
 // Full-screen, high-contrast card to show a stranger.
-export function ShowCard({ vi, en, onClose }: { vi: string[]; en: string[]; onClose: () => void }) {
+export function ShowCard({
+  vi,
+  en,
+  icons,
+  onClose,
+}: {
+  vi: string[]
+  en: string[]
+  icons?: CardIcon[]
+  onClose: () => void
+}) {
   return (
     <div className="show" onClick={onClose} role="dialog">
       <div className="show-inner">
         <div className="show-vi-block">
+          {icons && (
+            <div className="show-icons">
+              {icons.map((ic) => (
+                <span key={ic.label} className={`food-icon ${ic.ok ? 'ok' : 'no'}`} title={ic.label}>
+                  {ic.emoji}
+                </span>
+              ))}
+            </div>
+          )}
           {vi.map((line, i) => (
-            <p key={i} className="show-vi">
+            <p key={i} className={`show-vi ${vi.length > 2 ? "long" : ""}`}>
               {line}
             </p>
           ))}
@@ -72,6 +98,15 @@ export function ShowCard({ vi, en, onClose }: { vi: string[]; en: string[]; onCl
             <p key={i}>{line}</p>
           ))}
         </div>
+        <a
+          className="translate-link"
+          href={translateUrl(en)}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+        >
+          Need to talk? Open in Google Translate
+        </a>
       </div>
     </div>
   )

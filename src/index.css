@@ -161,3 +161,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rules { padding-left: 18px; margin: 0; }
 .rules li { margin-bottom: 8px; font-size: 0.92rem; }
 .rules.warn li::marker { color: var(--gold); }
+
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin: 0 2px; }
+.dot.yes { background: #3fbf6f; }
+.dot.ask { background: #f2c94c; }
+.dot.no { background: #e5534b; }
+.legend .dot { margin-left: 6px; }
+.dish-safety span { display: flex; align-items: center; gap: 4px; }
+
+.cook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cook-grid .card + .card { margin-top: 0; }
+.cook-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.cook-name { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+.cook-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+
+/* Food icon with a red cross (not OK) or green ring (OK) */
+.food-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; font-size: 2.2rem; border-radius: 50%; }
+.food-icon.small { width: 34px; height: 34px; font-size: 1.1rem; }
+.food-icon.ok { box-shadow: inset 0 0 0 3px #3fbf6f; }
+.food-icon.no { box-shadow: inset 0 0 0 3px #e5534b; }
+.food-icon.no::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 3px; background: #e5534b; transform: rotate(-45deg); border-radius: 2px; }
+.food-icon.small.no::after { height: 2px; }
+.show-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
+
+.translate-link { margin-top: 14px; font-size: 0.8rem; color: #01615f; font-weight: 600; text-decoration: underline; }
+.show-vi.long { font-size: 1.75rem; margin-bottom: 14px; }
+.show-icons .food-icon { width: 54px; height: 54px; font-size: 1.8rem; }

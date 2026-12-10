@@ -13,7 +13,7 @@ export type Verification = {
 export type DishTick = {
   id: string // dish id
   dia: boolean
-  partner: boolean
+  adi: boolean
   updatedAt: number
 }
 
@@ -23,7 +23,7 @@ class TravelDB extends Dexie {
 
   constructor() {
     super('vietnam-travel')
-    this.version(1).stores({
+    this.version(2).stores({
       verifications: 'id, updatedAt',
       dishes: 'id, updatedAt',
     })
