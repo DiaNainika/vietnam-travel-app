@@ -35,18 +35,18 @@ export default function PinMap({ pins, onSelect }: { pins: Pin[]; onSelect: (p: 
       <TransformWrapper minScale={1} maxScale={40} initialScale={1} doubleClick={{ step: 1.5 }} centerOnInit>
         <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }} contentStyle={{ width: '100%', height: '100%' }}>
           <svg viewBox={`-20 -20 ${(W + 40).toFixed(0)} ${H + 40}`} width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-            <path d={OUTLINE} fill="#01615f" stroke="#d4aa3a" strokeWidth={1.5} />
+            <path d={OUTLINE} fill="#fbf1dc" stroke="#d4aa3a" strokeWidth={2} />
             {CITIES.map(([name, lat, lng]) => (
               <g key={name}>
-                <circle cx={x(lng)} cy={y(lat)} r={3} fill="#dcbf57" />
-                <text x={x(lng) + 6} y={y(lat) + 4} fontSize={14} fill="#dcbf57">
+                <circle cx={x(lng)} cy={y(lat)} r={3} fill="#01615f" />
+                <text x={x(lng) + 6} y={y(lat) + 4} fontSize={14} fill="#01615f" fontWeight={600}>
                   {name}
                 </text>
               </g>
             ))}
             {pins.map((p) => (
               <g key={p.id} onClick={() => onSelect(p)} style={{ cursor: 'pointer' }}>
-                <circle cx={x(p.lng)} cy={y(p.lat)} r={9} fill="#f4f1e6" stroke="#004443" strokeWidth={2} />
+                <circle cx={x(p.lng)} cy={y(p.lat)} r={9} fill="#d4aa3a" stroke="#004443" strokeWidth={2} />
                 <text x={x(p.lng)} y={y(p.lat) - 10} fontSize={18} textAnchor="middle">
                   {PIN_TYPES[p.type].icon}
                 </text>

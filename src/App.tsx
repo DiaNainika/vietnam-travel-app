@@ -1,5 +1,7 @@
 import { CHAPTERS } from './chapters'
 import { Header } from './components/ui'
+import { useOnline } from './useOnline'
+import { useOwner } from './owner'
 import Emergency from './screens/Emergency'
 import Food from './screens/Food'
 import Pharmacy from './screens/Pharmacy'
@@ -11,11 +13,37 @@ import Money from './screens/Money'
 import Documents from './screens/Documents'
 import { go, useRoute } from './useRoute'
 
+// Trip dates (Vietnam time). Return is approximate.
+const TRIP_START = new Date('2026-12-20T00:00:00+07:00')
+const TRIP_END = new Date('2027-01-16T00:00:00+07:00')
+const TRIP_DAYS = Math.round((TRIP_END.getTime() - TRIP_START.getTime()) / 86_400_000) + 1
+
+function tripLine() {
+  const day = Math.floor((Date.now() - TRIP_START.getTime()) / 86_400_000)
+  if (day < 0) return `${-day} day${day === -1 ? '' : 's'} to go`
+  if (day < TRIP_DAYS) return `Day ${day + 1} of ${TRIP_DAYS}`
+  return 'Trip complete'
+}
+
 function Home() {
+  const online = useOnline()
+  const [owner] = useOwner()
   return (
     <>
-      <Header title="Vietnam 2026" />
-      <main className="page">
+      <header className="hero">
+        <div className="hero-sun" aria-hidden />
+        <div className="hero-top">
+          <span />
+          <span className={`status ${online ? 'on' : 'off'}`}>{online ? 'Online' : 'Offline'}</span>
+        </div>
+        <p className="hero-kicker">Xin chào{owner ? `, ${owner}` : ''} 👋</p>
+        <h1 className="hero-title">Vietnam 2026</h1>
+        <span className="hero-count">☀️ {tripLine()}</span>
+        <svg className="hero-wave" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden>
+          <path d="M0 18 C 65 4, 130 4, 195 16 S 325 30, 390 14 L390 34 L0 34 Z" fill="#fffaf0" />
+        </svg>
+      </header>
+      <main className="page home">
         <p className="lede">Everything here works without signal.</p>
         <div className="grid">
           {CHAPTERS.map((c) => (
