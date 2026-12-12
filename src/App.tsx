@@ -2,6 +2,7 @@ import { CHAPTERS } from './chapters'
 import { Header } from './components/ui'
 import { useOnline } from './useOnline'
 import { useOwner } from './owner'
+import { TRIP_DAYS, tripDayIndex } from './trip'
 import Emergency from './screens/Emergency'
 import Food from './screens/Food'
 import Pharmacy from './screens/Pharmacy'
@@ -13,13 +14,9 @@ import Money from './screens/Money'
 import Documents from './screens/Documents'
 import { go, useRoute } from './useRoute'
 
-// Trip dates (Vietnam time). Return is approximate.
-const TRIP_START = new Date('2026-12-20T00:00:00+07:00')
-const TRIP_END = new Date('2027-01-16T00:00:00+07:00')
-const TRIP_DAYS = Math.round((TRIP_END.getTime() - TRIP_START.getTime()) / 86_400_000) + 1
 
 function tripLine() {
-  const day = Math.floor((Date.now() - TRIP_START.getTime()) / 86_400_000)
+  const day = tripDayIndex()
   if (day < 0) return `${-day} day${day === -1 ? '' : 's'} to go`
   if (day < TRIP_DAYS) return `Day ${day + 1} of ${TRIP_DAYS}`
   return 'Trip complete'

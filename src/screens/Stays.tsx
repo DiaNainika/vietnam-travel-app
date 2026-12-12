@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Header, Section, ShowCard } from '../components/ui'
 import { db, newId, type Stay } from '../db'
 import { openDirections, openMapAt } from '../openApp'
+import Checkout from '../components/Checkout'
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -130,6 +131,8 @@ export default function Stays() {
     <>
       <Header title="Where we’re staying" back />
       <main className="page">
+        <Checkout />
+        <div style={{ height: 12 }} />
         {adding ? (
           <StayForm onDone={() => setAdding(false)} />
         ) : (

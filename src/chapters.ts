@@ -16,7 +16,7 @@ export const CHAPTERS: Chapter[] = [
   { id: 'pharmacy', short: 'Pharmacy', icon: '💊', title: 'Pharmacy', subtitle: 'Symptom → what to ask for' },
   { id: 'sights', short: 'Sights', icon: '🗺️', title: 'Sights & Adventures', subtitle: 'Places, activities, water sports' },
   { id: 'pins', short: 'Pins', icon: '📍', title: 'Pins', subtitle: 'Drop, view, navigate' },
-  { id: 'stays', short: 'Stays', icon: '🏨', title: 'Where we’re staying', subtitle: 'Address cards for drivers' },
-  { id: 'money', short: 'Money', icon: '💸', title: 'Money', subtitle: 'VND ⇄ INR, price phrases' },
+  { id: 'stays', short: 'Stays', icon: '🏨', title: 'Where we’re staying', subtitle: 'Address cards, checkout list' },
+  { id: 'money', short: 'Money', icon: '💸', title: 'Money', subtitle: 'Budget, expenses, VND ⇄ INR' },
   { id: 'bike', short: 'Bike', icon: '🏍️', title: 'Bike', subtitle: 'Breakdowns, fuel, riders', wip: true },
 ]

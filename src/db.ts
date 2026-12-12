@@ -78,6 +78,25 @@ export type Medical = {
   updatedAt: number
 }
 
+// Money: an expense, or cash taken out / exchanged ("cash-in").
+export type Expense = {
+  id: string
+  kind: 'expense' | 'cash-in'
+  amount: number // expense: in `currency`; cash-in: VND received
+  currency: 'VND' | 'INR'
+  inrCost?: number // cash-in only: what it cost in INR, fees included
+  method?: 'cash' | 'card' // expense only
+  category?: string
+  note?: string
+  by?: string
+  date: string // YYYY-MM-DD
+  updatedAt: number
+  deleted?: boolean
+}
+
+// Shared settings that sync (e.g. the trip budget).
+export type Setting = { id: string; value: unknown; updatedAt: number }
+
 export type Meta = { id: string; value: unknown }
 
 class TravelDB extends Dexie {
@@ -90,6 +109,8 @@ class TravelDB extends Dexie {
   docs!: Table<Doc, string>
   docFiles!: Table<DocFile, string>
   medical!: Table<Medical, string>
+  expenses!: Table<Expense, string>
+  settings!: Table<Setting, string>
 
   constructor() {
     super('vietnam-travel')
@@ -122,6 +143,19 @@ class TravelDB extends Dexie {
       docFiles: 'id',
       medical: 'id, updatedAt',
     })
+    this.version(6).stores({
+      verifications: 'id, updatedAt',
+      dishes: 'id, updatedAt',
+      pins: 'id, updatedAt, createdAt',
+      meta: 'id',
+      stays: 'id, updatedAt, checkIn',
+      ticks: 'id, updatedAt',
+      docs: 'id, updatedAt',
+      docFiles: 'id',
+      medical: 'id, updatedAt',
+      expenses: 'id, updatedAt, date',
+      settings: 'id, updatedAt',
+    })
   }
 }
 
@@ -136,6 +170,8 @@ export const SYNCED = {
   tick: db.ticks,
   doc: db.docs,
   medical: db.medical,
+  expense: db.expenses,
+  setting: db.settings,
 } as const
 export type SyncKind = keyof typeof SYNCED
 
